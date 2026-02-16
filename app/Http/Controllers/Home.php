@@ -9,4 +9,7 @@ class Home extends Controller
     function index() {
         return view ('Home');
     }
+    function about() {
+        return view ('about');
+    }
 }
