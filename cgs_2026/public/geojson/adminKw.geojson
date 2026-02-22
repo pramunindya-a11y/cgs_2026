@@ -1,0 +1,28 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "Padukuhan": "Demo Padukuhan",
+        "Kalurahan": "Demo Desa",
+        "LUAS": 12.34,
+        "JUM_PDDK": 1234,
+        "JUM_LAKI2": 600,
+        "JUM_PEREMP": 634
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [110.0945, -7.9155],
+            [110.0965, -7.9155],
+            [110.0965, -7.9170],
+            [110.0945, -7.9170],
+            [110.0945, -7.9155]
+          ]
+        ]
+      }
+    }
+  ]
+}

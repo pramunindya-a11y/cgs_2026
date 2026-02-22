@@ -1,0 +1,15 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "Nama": "Masjid Agung Demo"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [110.095629, -7.916181]
+      }
+    }
+  ]
+}

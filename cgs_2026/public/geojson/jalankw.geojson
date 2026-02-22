@@ -1,0 +1,23 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "Nama": "Jalan Demo",
+        "Panjang": 250,
+        "Lebar": 6,
+        "Kondisi": "BETON-BAIK",
+        "Status": "Primer"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [110.0935, -7.9160],
+          [110.0950, -7.9165],
+          [110.0960, -7.9168]
+        ]
+      }
+    }
+  ]
+}

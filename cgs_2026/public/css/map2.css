@@ -1,0 +1,259 @@
+/* Definisi Variabel Warna & Efek */
+:root {
+    --primary-color: #007bff;
+    --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --bg-glass: rgba(255, 255, 255, 0.95);
+}
+
+body {
+    margin: 0; padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    overflow: hidden; /* Mencegah scrollbar muncul */
+}
+
+/* Peta Wajib Fullscreen & Paling Bawah (z-index: 1) */
+#map {
+    width: 100%; height: 100vh;
+    position: absolute; top: 0; left: 0; z-index: 1;
+}
+
+/* HEADER BOX - Kiri Atas */
+#header-box {
+    position: absolute;
+    top: 20px; left: 20px;
+    z-index: 1000; /* Wajib di atas peta */
+
+    /* Tampilan Solid Sederhana */
+    background-color: white;
+    border: 1px solid #ccc; /* Garis tepi jelas */
+    border-radius: 4px;     /* Sudut sedikit tumpul (standar) */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3); /* Bayangan hitam */
+
+    /* Tata Letak Isi */
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer; /* Ubah kursor jadi telunjuk */
+    min-width: 200px;
+}
+
+/* Efek saat mouse diarahkan */
+#header-box:hover {
+    background-color: #f9f9f9; /* Berubah sedikit abu-abu */
+}
+
+/* Styling Elemen Kecil */
+.logo-img { height: 30px; width: auto; }
+
+.title-container { flex-grow: 1; } /* Mengisi ruang tengah */
+.app-title { font-weight: bold; font-size: 14px; color: #333; }
+.app-subtitle { font-size: 11px; color: #666; }
+
+#menu-icon { color: #666; }
+
+/* MENU DROPDOWN - Tersembunyi di awal */
+#menu-dropdown {
+    position: absolute;
+    top: 75px; left: 20px; /* Posisi di bawah header */
+    z-index: 1001;
+
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    width: 200px; /* Lebar samakan dengan header */
+
+    display: none; /* Default: Hilang */
+}
+
+/* Judul Kecil di Menu */
+.menu-header {
+    background-color: #eee;
+    padding: 8px 12px;
+    font-size: 11px;
+    font-weight: bold;
+    color: #555;
+    border-bottom: 1px solid #ccc;
+}
+
+/* Item Menu / Link */
+.menu-item {
+    display: block;
+    padding: 10px 12px;
+    text-decoration: none;
+    color: #333;
+    font-size: 13px;
+    border-bottom: 1px solid #f0f0f0; /* Garis tipis antar menu */
+}
+
+/* Efek Hover Menu */
+.menu-item:hover {
+    background-color: #e6f7ff; /* Biru muda saat ditunjuk */
+    color: #0056b3;
+}
+
+/* Hapus garis di item terakhir */
+.menu-item:last-child { border-bottom: none; }
+
+.menu-item i { margin-right: 8px; width: 16px; text-align: center; }
+
+/* COORDINATE BOX - Kiri Bawah */
+#coord-box {
+    position: absolute;
+    bottom: 25px; left: 20px;
+    z-index: 1000;
+
+    /* Gaya Klasik (Seragam dengan Header) */
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+
+    padding: 6px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: #333;
+}
+
+/* Agar lebar angka stabil (tidak goyang saat berubah) */
+.coord-num {
+    font-weight: bold;
+    min-width: 60px; /* Booking tempat */
+    font-variant-numeric: tabular-nums;
+}
+
+.coord-divider {
+    width: 1px; height: 12px; background: #ccc;
+}
+
+/* 1. WRAPPER UTAMA */
+#search-wrapper {
+    position: absolute;
+    top: 20px; left: 240px;
+    z-index: 1000;
+    width: 250px; height: 40px;
+}
+
+/* 2. RESET CONTAINER BAWAAN */
+#search-wrapper .leaflet-control-search {
+    border: none !important;
+    background: none !important;
+    box-shadow: none !important;
+    margin: 0 !important; padding: 0 !important;
+}
+
+/* 3. SEMBUNYIKAN "KOTAK HANTU" (LABEL) */
+/* Ini biang keroknya. Kita hide paksa label yang punya class search-input */
+.leaflet-control-search label.search-input {
+    display: none !important;
+}
+
+/* 4. STYLING INPUT ASLI (Hanya tag input) */
+/* Perhatikan ada kata 'input' di depan .search-input */
+.leaflet-control-search input.search-input {
+    display: block !important;
+    width: 100% !important;
+    height: 38px !important;
+    margin: 0 !important;
+
+    /* Style Visual */
+    background: #fff !important;
+    border: 1px solid #ccc !important;
+    border-radius: 4px !important;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2) !important;
+
+    /* Teks */
+    padding: 0 10px !important;
+    font-size: 13px !important;
+    color: #333 !important;
+    outline: none !important;
+}
+
+/* 5. BERSIHKAN ELEMENT LAIN */
+.leaflet-control-search .search-button { display: none !important; }
+.leaflet-control-search .search-cancel {
+    top: 50% !important; right: 10px !important;
+    transform: translateY(-50%); display: block !important;
+}
+
+
+/* 1. Style Tombol Custom (Sudah OK, jangan diubah) */
+.custom-layer-btn {
+    background-color: white;
+    width: 36px; height: 36px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    color: #555;
+    margin-top: 10px; margin-right: 10px;
+}
+.custom-layer-btn:hover { background-color: #f0f0f0; color: #007bff; }
+
+/* ============================================================
+   2. STYLE PANEL LAYERS (MODIFIKASI: ALL WHITE)
+   ============================================================ */
+
+/* Wadah Utama Panel */
+.leaflet-panel-layers {
+
+    /* Visual Box: Putih Total */
+    background: #ffffff !important;
+    border: 1px solid #ccc !important;
+    border-radius: 4px !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15) !important;
+    padding: 0 !important; /* Reset padding */
+    overflow: hidden;      /* Biar sudut tumpul tidak kepotong */
+}
+
+/* Judul Grup (Misal: DATA GIS) - KITA BUAT PUTIH */
+.leaflet-panel-layers-group {
+    background-color: #ffffff !important; /* Hapus warna abu bawaan */
+    border-bottom: 2px solid #f0f0f0 !important; /* Ganti dengan garis tebal dikit */
+
+    color: #333 !important;
+    font-weight: bold !important;
+    font-size: 11px !important;
+    text-transform: uppercase;
+    padding: 10px 12px !important;
+    margin: 0 !important;
+}
+
+/* Item Layer (Baris Peta) */
+.leaflet-panel-layers-item {
+    background-color: #ffffff !important;
+    border-bottom: 1px solid #f5f5f5 !important; /* Garis tipis antar item */
+    padding: 8px 12px !important;
+    color: #555;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* Efek Hover pada Item */
+.leaflet-panel-layers-item:hover {
+    background-color: #f9fbfd !important; /* Biru sangat muda saat ditunjuk */
+    color: #007bff !important;
+}
+
+/* Label Teks di dalam item */
+.leaflet-panel-layers-item span {
+    vertical-align: middle;
+}
+
+/* =======================================================
+   LEAFLET CONTROLS CUSTOMIZATION
+======================================================== */
+
+/* 1. Geser Container Kontrol Atas turun 80px */
+.leaflet-control-container .leaflet-top {
+    top: 80px;
+}
+
+/* 2. Geser sedikit ke kiri (Opsional, agar lurus dengan margin kita) */
+.leaflet-left {
+    left: 5px;
+}
