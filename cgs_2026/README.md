@@ -57,3 +57,32 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Map UI (project-specific)
+
+This repository includes a simple WebGIS UI demo used for local testing and development.
+
+- View pages:
+	- Map1 (home): `/` — basic Leaflet-based UI with toolbar, search, legend, and sample layers.
+	- Map2 (geoserver): `/geoserver` — alternate view with same UI and controls.
+
+- Local testing instructions (also see README-MAP.md):
+
+	1. Start the development server:
+
+		 ```bash
+		 php artisan serve --host=127.0.0.1 --port=8000
+		 ```
+
+	2. Open in browser:
+		 - http://127.0.0.1:8000/
+		 - http://127.0.0.1:8000/geoserver
+
+- Files of interest:
+	- `resources/views/map/layouts/master.blade.php` — main layout with toolbar and panels.
+	- `resources/views/map/map1.blade.php`, `map2.blade.php` — map views.
+	- `public/js/map1.js`, `public/js/map2.js` — map initialization and toolbar toggles.
+	- `public/css/map1.css`, `public/css/map2.css` — UI styling.
+	- `public/geojson/*` — example GeoJSON used for testing.
+
+Replace the sample GeoJSON with your real data or point map scripts to real WMS/Tile/Feature services as needed.
